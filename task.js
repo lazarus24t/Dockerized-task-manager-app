@@ -71,6 +71,20 @@ switch (command) {
         }
         break;
     }
+    case 'filter': {
+        const keyword = process.argv[3];
+        if (!keyword) {
+            console.error('Error: Please provide a keyword to filter.');
+            process.exit(1);
+        }
+        const found = tasks.filter(t => t.task.toLowerCase().includes(keyword.toLowerCase()));
+        if (found.length === 0) {
+            console.log(`No tasks containing '${keyword}'`);
+        } else {
+            found.forEach(t => console.log(`- ${t.task}`));
+        }
+        break;
+    }
 
     default: {
         console.error(`Unknown command: ${command}`);
